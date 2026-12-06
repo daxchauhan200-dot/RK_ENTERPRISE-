@@ -1,0 +1,32 @@
+body {
+  background-color: #070709;
+  color: #F5F2EB;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+.glass-nav {
+  background: rgba(7, 7, 9, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+}
+.glass-card {
+  background: linear-gradient(145deg, rgba(22, 22, 29, 0.72), rgba(10, 10, 14, 0.9));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.55s ease;
+}
+.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 55, 0.42);
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.8), 0 0 32px -10px rgba(212, 175, 55, 0.18);
+}
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F5F2EB 0%, #E8CFA0 45%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.shimmer-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+}
