@@ -1,0 +1,12 @@
+{
+  "name": "rk-enterprise-server",
+  "version": "1.0.0",
+  "description": "R K Enterprise Surat Imitation Jewelry Storefront & Admin Backend Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
