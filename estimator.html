@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Order Estimator — R K Enterprise</title>
+  <meta name="theme-color" content="#D4AF37" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="pt-16 md:pt-[104px]">
+  <div id="rke-header"></div>
+
+  <main class="max-w-6xl mx-auto px-5 py-12 md:py-16 min-h-[75vh]">
+    <div class="max-w-2xl mb-10">
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37]" data-gu="ઇન્ટરેક્ટિવ કેલ્ક્યુલેટર" data-en="Interactive Calculator">ઇન્ટરેક્ટિવ કેલ્ક્યુલેટર</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2" data-gu="લાઈવ જ્વેલરી એસ્ટિમેટર" data-en="Live Jewelry Cost Estimator">લાઈવ જ્વેલરી એસ્ટિમેટર</h1>
+      <p class="text-slate-300 mt-3 text-sm sm:text-base" data-gu="ધાતુ, વજન, ફિનિશિંગ અને જથ્થો પસંદ કરો અને સીધું WhatsApp ક્વોટેશન મેળવો." data-en="Select metal, weight, finish, and quantity to get an instant factory-direct WhatsApp quote.">ધાતુ, વજન, ફિનિશિંગ અને જથ્થો પસંદ કરો અને સીધું WhatsApp ક્વોટેશન મેળવો.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 luxury-card rounded-3xl p-6 md:p-8 space-y-6">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#F3E5AB] mb-2" data-gu="1. ધાતુ પસંદ કરો" data-en="1. Select Metal">1. ધાતુ પસંદ કરો</label>
+          <select id="est-metal" class="rk-input"></select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-[#F3E5AB]" data-gu="2. અંદાજિત વજન (ગ્રામ)" data-en="2. Estimated Weight (grams)">2. અંદાજિત વજન (ગ્રામ)</label>
+            <span id="est-weight-val" class="text-sm font-extrabold text-white bg-white/10 px-3 py-1 rounded-full">45 g</span>
+          </div>
+          <input id="est-weight" type="range" min="5" max="500" step="5" value="45" class="w-full range-gold" />
+          <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>5g</span><span>250g</span><span>500g</span></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#F3E5AB] mb-2" data-gu="3. ફિનિશિંગ પ્રકાર" data-en="3. Finishing Type">3. ફિનિશિંગ પ્રકાર</label>
+          <select id="est-finish" class="rk-input"></select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#F3E5AB] mb-2" data-gu="4. જથ્થો (પીસ / સેટ)" data-en="4. Quantity (pcs / sets)">4. જથ્થો (પીસ / સેટ)</label>
+            <input id="est-qty" type="number" min="1" max="10000" value="10" class="rk-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#F3E5AB] mb-2" data-gu="તમારું નામ (વૈકલ્પિક)" data-en="Your Name (optional)">તમારું નામ (વૈકલ્પિક)</label>
+            <input id="est-name" type="text" class="rk-input" data-placeholder-gu="દા.ત. રાજેશભાઈ પટેલ" data-placeholder-en="e.g. Rajesh Patel" placeholder="દા.ત. રાજેશભાઈ પટેલ" />
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 luxury-card rounded-3xl p-6 md:p-8 border-[#D4AF37]/40 sticky top-28">
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37]" data-gu="અંદાજિત ક્વોટેશન" data-en="Estimated Quotation">અંદાજિત ક્વોટેશન</div>
+        <div id="est-total" class="text-4xl sm:text-5xl font-extrabold gold-gradient-text mt-3">₹0</div>
+        <div id="est-per-unit" class="text-sm text-slate-300 mt-1"></div>
+
+        <div class="mt-6 pt-5 border-t border-white/10 space-y-2.5 text-sm">
+          <div class="flex justify-between"><span class="text-slate-400" data-gu="ધાતુ બેઝ રેટ" data-en="Metal Base Rate">ધાતુ બેઝ રેટ</span><span id="est-base-rate" class="font-semibold text-white"></span></div>
+          <div class="flex justify-between"><span class="text-slate-400" data-gu="ફિનિશ મલ્ટિપ્લાયર" data-en="Finish Multiplier">ફિનિશ મલ્ટિપ્લાયર</span><span id="est-mult" class="font-semibold text-white"></span></div>
+          <div class="flex justify-between"><span class="text-slate-400" data-gu="વજન x જથ્થો" data-en="Weight x Qty">વજન x જથ્થો</span><span id="est-wt-total" class="font-semibold text-white"></span></div>
+        </div>
+
+        <button id="est-wa-btn" class="w-full mt-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span data-gu="આ ક્વોટેશન WhatsApp પર મોકલો" data-en="Send Estimate on WhatsApp">આ ક્વોટેશન WhatsApp પર મોકલો</span>
+        </button>
+
+        <p class="text-[11px] text-slate-400 mt-4 leading-relaxed" data-gu="* આ અંદાજિત કિંમત છે. અંતિમ ભાવ ડિઝાઇનની બારીકાઈ, સ્ટોન/કુંદન વર્ક અને ઓર્ડર જથ્થા મુજબ નક્કી થશે. (GST લાગુ પડે તે મુજબ)" data-en="* Estimate is indicative. Final quote depends on design intricacy, stone/kundan work, and bulk quantity. (GST as applicable)">
+          * આ અંદાજિત કિંમત છે. અંતિમ ભાવ ડિઝાઇનની બારીકાઈ, સ્ટોન/કુંદન વર્ક અને ઓર્ડર જથ્થા મુજબ નક્કી થશે. (GST લાગુ પડે તે મુજબ)
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="rke-footer"></div>
+
+  <script src="/assets/js/shared.js"></script>
+  <script>
+    function populateEstimatorOptions() {
+      const { state, escHtml } = window.RKE;
+      const metalSel = document.getElementById("est-metal");
+      const finishSel = document.getElementById("est-finish");
+      const urlMetal = new URLSearchParams(location.search).get("metal");
+      const currMetal = metalSel?.value || urlMetal || state.metals[0]?.key || "";
+      const currFinish = finishSel?.value || state.finishes[0]?.id || "";
+
+      if (metalSel) {
+        metalSel.innerHTML = state.metals.map((m) =>
+          `<option value="${escHtml(m.key)}" ${currMetal === m.key ? "selected" : ""}>${escHtml(state.lang === "gu" ? (m.name_gu || m.key) : (m.name_en || m.key))} — ₹${m.ratePerGram}/g</option>`
+        ).join("");
+      }
+      if (finishSel) {
+        finishSel.innerHTML = state.finishes.map((f) =>
+          `<option value="${escHtml(f.id)}" ${currFinish === f.id ? "selected" : ""}>${escHtml(f.name)} (${Number(f.multiplier).toFixed(2)}x)</option>`
+        ).join("");
+      }
+      calcEstimate();
+    }
+
+    function calcEstimate() {
+      const { state, t, formatMoney } = window.RKE;
+      const mKey = document.getElementById("est-metal")?.value;
+      const fId = document.getElementById("est-finish")?.value;
+      const wt = Number(document.getElementById("est-weight")?.value || 45);
+      const qty = Math.max(1, Number(document.getElementById("est-qty")?.value || 1));
+
+      const metal = state.metals.find((m) => m.key === mKey) || state.metals[0];
+      const finish = state.finishes.find((f) => f.id === fId) || state.finishes[0];
+      if (!metal || !finish) return;
+
+      const perUnitINR = Number(metal.ratePerGram) * wt * Number(finish.multiplier);
+      const totalINR = perUnitINR * qty;
+
+      document.getElementById("est-weight-val").textContent = `${wt} g`;
+      document.getElementById("est-total").textContent = formatMoney(totalINR);
+      document.getElementById("est-per-unit").textContent = t(`એક પીસ અંદાજ: ${formatMoney(perUnitINR)}`, `Est. per unit: ${formatMoney(perUnitINR)}`);
+      document.getElementById("est-base-rate").textContent = `${formatMoney(metal.ratePerGram)} / g`;
+      document.getElementById("est-mult").textContent = `${Number(finish.multiplier).toFixed(2)}x`;
+      document.getElementById("est-wt-total").textContent = `${wt}g × ${qty} = ${wt * qty}g`;
+      return { metal, finish, wt, qty, perUnitINR, totalINR };
+    }
+
+    async function sendEstimateWhatsApp() {
+      const res = calcEstimate();
+      if (!res) return;
+      const { BRAND, formatMoney, showToast, t } = window.RKE;
+      const name = (document.getElementById("est-name")?.value || "").trim();
+      const msg =
+        `નમસ્તે R K Enterprise,\nલાઈવ એસ્ટિમેટરથી ક્વોટેશન વિનંતી:\n` +
+        (name ? `નામ: ${name}\n` : "") +
+        `ધાતુ: ${res.metal.key} (₹${res.metal.ratePerGram}/g)\n` +
+        `વજન: ${res.wt}g / પીસ\n` +
+        `ફિનિશ: ${res.finish.name} (${res.finish.multiplier}x)\n` +
+        `જથ્થો: ${res.qty} પીસ\n` +
+        `અંદાજિત કુલ: ${formatMoney(res.totalINR)} (INR ₹${Math.round(res.totalINR).toLocaleString("en-IN")})`;
+
+      try {
+        await fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "estimator",
+            name: name || "Estimator Visitor",
+            message: msg,
+            totalINR: Math.round(res.totalINR)
+          })
+        });
+      } catch {}
+
+      window.open(`https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      showToast(t("WhatsApp ક્વોટેશન તૈયાર!", "WhatsApp estimate ready!"), "success");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      populateEstimatorOptions();
+      ["est-metal", "est-weight", "est-finish", "est-qty"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", calcEstimate);
+        document.getElementById(id)?.addEventListener("change", calcEstimate);
+      });
+      document.getElementById("est-wa-btn")?.addEventListener("click", sendEstimateWhatsApp);
+    });
+    window.addEventListener("rke:data-ready", populateEstimatorOptions);
+    window.addEventListener("rke:lang-change", populateEstimatorOptions);
+    window.addEventListener("rke:currency-change", calcEstimate);
+  </script>
+</body>
+</html>

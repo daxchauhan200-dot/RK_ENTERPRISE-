@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — R K Enterprise</title>
+  <meta name="theme-color" content="#D4AF37" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="pt-16 md:pt-[104px]">
+  <div id="rke-header"></div>
+
+  <main class="max-w-6xl mx-auto px-5 py-12 md:py-16 min-h-[75vh]">
+    <div class="max-w-2xl mb-10">
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37]" data-gu="સીધો સંપર્ક" data-en="Direct Contact">સીધો સંપર્ક</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2" data-gu="R K Enterprise નો સંપર્ક કરો" data-en="Get in Touch With Us">R K Enterprise નો સંપર્ક કરો</h1>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="luxury-card rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#D4AF37] mb-2" data-gu="ફોન કોલ" data-en="Phone Numbers">ફોન કોલ</div>
+          <div class="space-y-2 text-lg font-bold text-white">
+            <div><a href="tel:+919974617454" class="hover:text-[#F3E5AB] flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-[#D4AF37]"></i> +91 99746 17454</a></div>
+            <div><a href="tel:+917433002446" class="hover:text-[#F3E5AB] flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-[#D4AF37]"></i> +91 74330 02446</a></div>
+          </div>
+        </div>
+
+        <div class="luxury-card rounded-2xl p-6 border-emerald-500/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">WhatsApp Direct</div>
+          <p class="text-sm text-slate-300 mb-4" data-gu="ઝડપી ભાવ, ફોટો અને હોલસેલ ઓર્ડર માટે સીધો WhatsApp મેસેજ કરો." data-en="Message us directly on WhatsApp for fast pricing, photos, and wholesale inquiries.">ઝડપી ભાવ, ફોટો અને હોલસેલ ઓર્ડર માટે સીધો WhatsApp મેસેજ કરો.</p>
+          <a href="https://wa.me/919574014859" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> +91 95740 14859
+          </a>
+        </div>
+
+        <div class="luxury-card rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#D4AF37] mb-2" data-gu="સરનામું" data-en="Address">સરનામું</div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            168, R.K. Enterprises, RK House, Madhuvan Society, Gayatri to But Bhavani Road, Opp. Bhagirath Nagar, Varachha, Surat - 395006, Gujarat, India.
+          </p>
+          <a href="https://maps.google.com/?q=168,+R.K.+Enterprises,+Madhuvan+Society,+Varachha,+Surat+395006" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#F3E5AB] mt-3 hover:underline">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 luxury-card rounded-3xl p-6 md:p-8">
+        <h2 class="font-display text-2xl font-bold text-white mb-5" data-gu="મેસેજ મોકલો" data-en="Send a Message">મેસેજ મોકલો</h2>
+        <form id="contact-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5" data-gu="નામ *" data-en="Name *">નામ *</label>
+              <input id="cnt-name" required type="text" class="rk-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5" data-gu="મોબાઇલ નંબર *" data-en="Phone Number *">મોબાઇલ નંબર *</label>
+              <input id="cnt-phone" required type="tel" class="rk-input" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5" data-gu="તમારો સંદેશ *" data-en="Your Message *">તમારો સંદેશ *</label>
+            <textarea id="cnt-msg" required rows="5" class="rk-input" data-placeholder-gu="અમારે તમારી શું મદદ કરી શકીએ?" data-placeholder-en="How can we help you today?" placeholder="અમારે તમારી શું મદદ કરી શકીએ?"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient-bg text-[#090C15] font-extrabold text-sm hover:opacity-95 transition">
+            <span data-gu="સંદેશ મોકલો" data-en="Send Message">સંદેશ મોકલો</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="rke-footer"></div>
+
+  <script src="/assets/js/shared.js"></script>
+  <script>
+    document.getElementById("contact-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { BRAND, showToast, t } = window.RKE;
+      const name = document.getElementById("cnt-name").value.trim();
+      const phone = document.getElementById("cnt-phone").value.trim();
+      const msg = document.getElementById("cnt-msg").value.trim();
+      try {
+        await fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type: "contact", name, phone, message: msg })
+        });
+      } catch {}
+      showToast(t("સંદેશ સફળતાપૂર્વક મોકલાઈ ગયો!", "Message received! Opening WhatsApp..."), "success");
+      const wa = `નમસ્તે R K Enterprise,\nનામ: ${name}\nફોન: ${phone}\nસંદેશ: ${msg}`;
+      window.open(`https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(wa)}`, "_blank", "noopener");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

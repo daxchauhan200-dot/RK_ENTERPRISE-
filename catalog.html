@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog — R K Enterprise</title>
+  <meta name="theme-color" content="#D4AF37" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="pt-16 md:pt-[104px]">
+  <div id="rke-header"></div>
+
+  <main class="max-w-7xl mx-auto px-5 py-12 md:py-16 min-h-[75vh]">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37]" data-gu="સુરત ડાયરેક્ટ કેટેલોગ" data-en="Surat Direct Catalog">સુરત ડાયરેક્ટ કેટેલોગ</div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2" data-gu="ઇમિટેશન જ્વેલરી કલેક્શન" data-en="Imitation Jewelry Collection">ઇમિટેશન જ્વેલરી કલેક્શન</h1>
+      </div>
+      <div id="catalog-count" class="text-sm text-slate-400"></div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="admin-glass rounded-2xl p-4 mb-8 grid gap-3 md:grid-cols-12 items-center">
+      <div class="md:col-span-5 relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="cat-search" type="text" class="rk-input pl-10" data-placeholder-gu="પ્રોડક્ટ નામ, SKU અથવા ધાતુ શોધો..." data-placeholder-en="Search by product name, SKU, or metal..." placeholder="પ્રોડક્ટ નામ, SKU અથવા ધાતુ શોધો..." />
+      </div>
+      <div class="md:col-span-4">
+        <select id="cat-metal" class="rk-input"></select>
+      </div>
+      <div class="md:col-span-3">
+        <select id="cat-sort" class="rk-input">
+          <option value="featured" data-gu="ફીચર્ડ" data-en="Featured">ફીચર્ડ</option>
+          <option value="low" data-gu="ભાવ: ઓછાથી વધારે" data-en="Price: Low to High">ભાવ: ઓછાથી વધારે</option>
+          <option value="high" data-gu="ભાવ: વધારેથી ઓછા" data-en="Price: High to Low">ભાવ: વધારેથી ઓછા</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="cat-chips" class="flex flex-wrap gap-2 mb-8"></div>
+
+    <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <div id="rke-footer"></div>
+
+  <script src="/assets/js/shared.js"></script>
+  <script>
+    let selectedMetal = "ALL";
+
+    function populateFilters() {
+      const { state, t, escHtml } = window.RKE;
+      const sel = document.getElementById("cat-metal");
+      const chips = document.getElementById("cat-chips");
+      const options = [{ key: "ALL", label: t("બધી ધાતુઓ", "All Metals") }].concat(
+        state.metals.map((m) => ({
+          key: m.key,
+          label: state.lang === "gu" ? (m.name_gu || m.key) : (m.name_en || m.key)
+        }))
+      );
+      if (sel) {
+        sel.innerHTML = options.map((o) => `<option value="${escHtml(o.key)}" ${selectedMetal === o.key ? "selected" : ""}>${escHtml(o.label)}</option>`).join("");
+      }
+      if (chips) {
+        chips.innerHTML = options.map((o) => `
+          <button onclick="selectMetal('${escHtml(o.key)}')" class="px-4 py-1.5 rounded-full text-xs font-bold transition ${selectedMetal === o.key ? "gold-gradient-bg text-[#090C15]" : "bg-white/5 border border-white/15 text-slate-300 hover:border-[#D4AF37]/60"}">
+            ${escHtml(o.label)}
+          </button>`).join("");
+      }
+    }
+
+    function selectMetal(key) {
+      selectedMetal = key;
+      populateFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const { state, t, escHtml, formatMoney } = window.RKE;
+      const q = (document.getElementById("cat-search")?.value || "").trim().toLowerCase();
+      const sort = document.getElementById("cat-sort")?.value || "featured";
+
+      let list = state.products.filter((p) => {
+        if (selectedMetal !== "ALL" && String(p.metal || "").toLowerCase() !== selectedMetal.toLowerCase()) {
+          return false;
+        }
+        if (!q) return true;
+        return [p.name, p.sku, p.metal, p.spec, p.desc_gu, p.desc_en].some((v) =>
+          String(v || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (sort === "low") list.sort((a, b) => Number(a.priceINR) - Number(b.priceINR));
+      if (sort === "high") list.sort((a, b) => Number(b.priceINR) - Number(a.priceINR));
+
+      const countEl = document.getElementById("catalog-count");
+      if (countEl) {
+        countEl.textContent = t(`કુલ ${list.length} પ્રોડક્ટ્સ મળી`, `${list.length} products found`);
+      }
+
+      const grid = document.getElementById("catalog-grid");
+      if (!grid) return;
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-20 text-slate-400">
+          <i data-lucide="package-search" class="w-12 h-12 mx-auto text-[#D4AF37]/60 mb-3"></i>
+          <p class="font-semibold text-white">${t("કોઈ પ્રોડક્ટ મળી નથી", "No matching products found")}</p>
+          <button onclick="selectedMetal='ALL'; document.getElementById('cat-search').value=''; populateFilters(); renderCatalog();" class="mt-4 px-5 py-2 rounded-full badge-gold text-xs font-bold">${t("ફિલ્ટર રીસેટ કરો", "Reset Filters")}</button>
+        </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const badge = state.lang === "gu" ? (p.badge_gu || p.badge_en) : (p.badge_en || p.badge_gu);
+        const desc = state.lang === "gu" ? (p.desc_gu || p.desc_en) : (p.desc_en || p.desc_gu);
+        return `
+          <article class="luxury-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="product-img-wrap relative cursor-pointer" onclick="RKE.openQuickView('${escHtml(p.id)}')">
+              <img src="${escHtml(p.image)}" alt="${escHtml(p.name)}" loading="lazy" />
+              ${badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#090C15]/85 border border-[#D4AF37]/45 text-[#F3E5AB]">${escHtml(badge)}</span>` : ""}
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold">${escHtml(p.metal)} • ${escHtml(p.sku || "")}</div>
+              <h2 class="text-lg font-bold text-white mt-1">${escHtml(p.name)}</h2>
+              <p class="text-xs text-slate-400 mt-1">${escHtml(p.spec || "")}</p>
+              <p class="text-xs text-slate-300/80 mt-2 line-clamp-2 leading-relaxed">${escHtml(desc || "")}</p>
+              <div class="mt-auto pt-4 flex items-center justify-between gap-2">
+                <div class="text-xl font-extrabold text-[#F3E5AB]">${formatMoney(p.priceINR)}</div>
+                <div class="flex gap-2">
+                  <button onclick="RKE.openQuickView('${escHtml(p.id)}')" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-slate-200 hover:border-[#D4AF37]">${t("વિગત", "Quick View")}</button>
+                  <button onclick="RKE.addToCart('${escHtml(p.id)}')" class="px-3.5 py-2 rounded-xl gold-gradient-bg text-[#090C15] text-xs font-extrabold hover:opacity-95">${t("+ બેગ", "+ Bag")}</button>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      populateFilters();
+      renderCatalog();
+      document.getElementById("cat-search")?.addEventListener("input", renderCatalog);
+      document.getElementById("cat-metal")?.addEventListener("change", (e) => selectMetal(e.target.value));
+      document.getElementById("cat-sort")?.addEventListener("change", renderCatalog);
+    });
+    window.addEventListener("rke:data-ready", () => { populateFilters(); renderCatalog(); });
+    window.addEventListener("rke:lang-change", () => { populateFilters(); renderCatalog(); });
+    window.addEventListener("rke:currency-change", renderCatalog);
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Specialized Metals & Live Rates — R K Enterprise</title>
+  <meta name="theme-color" content="#D4AF37" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="pt-16 md:pt-[104px]">
+  <div id="rke-header"></div>
+
+  <main class="max-w-7xl mx-auto px-5 py-12 md:py-16 min-h-[75vh]">
+    <div class="max-w-3xl mb-12">
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37]" data-gu="લાઈવ ધાતુ રેટ કાર્ડ" data-en="Live Metal Rate Card">લાઈવ ધાતુ રેટ કાર્ડ</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2" data-gu="અમારી 5 વિશેષ ધાતુઓ & ફિનિશિંગ" data-en="Our 5 Specialized Metals & Finishes">અમારી 5 વિશેષ ધાતુઓ & ફિનિશિંગ</h1>
+      <p class="text-slate-300 mt-4 text-sm sm:text-base leading-relaxed" data-gu="દરેક ધાતુનો 1-ગ્રામ બેઝ રેટ એડમિન પેનલથી સીધો અપડેટ થાય છે અને એસ્ટિમેટરમાં આપમેળે લાગુ પડે છે." data-en="Every 1-gram base metal rate and finish multiplier updates live from the Owner Admin Panel and syncs instantly with our Estimator.">દરેક ધાતુનો 1-ગ્રામ બેઝ રેટ એડમિન પેનલથી સીધો અપડેટ થાય છે અને એસ્ટિમેટરમાં આપમેળે લાગુ પડે છે.</p>
+    </div>
+
+    <div id="metals-table-wrap" class="luxury-card rounded-3xl overflow-hidden mb-12"></div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="luxury-card rounded-3xl p-7">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl badge-gold flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+          <h2 class="font-display text-2xl font-bold text-white" data-gu="ફિનિશિંગ મલ્ટિપ્લાયર" data-en="Finishing Multipliers">ફિનિશિંગ મલ્ટિપ્લાયર</h2>
+        </div>
+        <div id="finishes-list" class="space-y-3"></div>
+      </div>
+
+      <div class="luxury-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl badge-gold flex items-center justify-center"><i data-lucide="info" class="w-5 h-5"></i></div>
+            <h2 class="font-display text-2xl font-bold text-white" data-gu="મહત્વપૂર્ણ નોંધ" data-en="Important Notes">મહત્વપૂર્ણ નોંધ</h2>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <li data-gu="• અમારું નિયમિત ઉત્પાદન ફક્ત ઇમિટેશન જ્વેલરીમાં છે (રિયલ ડાયમંડ ફક્ત સ્પેશિયલ ઓર્ડર પર બનાવવામાં આવે છે)." data-en="• Regular production focuses on imitation jewelry; real diamond pieces are crafted on special order only.">• અમારું નિયમિત ઉત્પાદન ફક્ત ઇમિટેશન જ્વેલરીમાં છે (રિયલ ડાયમંડ ફક્ત સ્પેશિયલ ઓર્ડર પર બનાવવામાં આવે છે).</li>
+            <li data-gu="• બલ્ક/હોલસેલ ઓર્ડર (MOQ) પર વિશેષ ફેક્ટરી ડિસ્કાઉન્ટ ઉપલબ્ધ છે." data-en="• Special factory-direct discounts apply on bulk wholesale (MOQ) orders.">• બલ્ક/હોલસેલ ઓર્ડર (MOQ) પર વિશેષ ફેક્ટરી ડિસ્કાઉન્ટ ઉપલબ્ધ છે.</li>
+            <li data-gu="• દરેક ઉત્પાદન સુરત, ગુજરાતના અમારા યુનિટમાં જ તૈયાર થાય છે." data-en="• 100% manufactured at our Surat, Gujarat unit with tracked worldwide dispatch.">• દરેક ઉત્પાદન સુરત, ગુજરાતના અમારા યુનિટમાં જ તૈયાર થાય છે.</li>
+          </ul>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/estimator" class="px-6 py-3 rounded-full gold-gradient-bg text-[#090C15] font-extrabold text-sm" data-gu="લાઈવ કિંમત ગણો" data-en="Open Live Estimator">લાઈવ કિંમત ગણો</a>
+          <a href="/custom-orders" class="px-6 py-3 rounded-full border border-white/20 text-white font-bold text-sm hover:border-[#D4AF37]" data-gu="બલ્ક ઇન્ક્વાયરી" data-en="Bulk Inquiry">બલ્ક ઇન્ક્વાયરી</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="rke-footer"></div>
+
+  <script src="/assets/js/shared.js"></script>
+  <script>
+    const METAL_NOTES = {
+      "Mazak Metal": { gu: "હલકું વજન, શાનદાર એન્ટિક ફિલિગ્રી અને ટ્રેન્ડી ફેશન જ્વેલરી માટે શ્રેષ્ઠ.", en: "Lightweight casting ideal for antique filigree and trendy fashion jewelry." },
+      "Malleable Casting": { gu: "લવચીક, મજબૂત અને મીનાકારી કડાં તથા બ્રાઇડલ બેંગલ્સ માટે ઉત્તમ.", en: "Flexible and durable, perfect for meenakari kadas and heavy bridal bangles." },
+      "Brass": { gu: "ગોલ્ડ-પ્લેટેડ બ્રાઇડલ ચોકર, હાર અને કુંદન સેટ માટે પ્રીમિયમ પસંદગી.", en: "Premium base for micro gold-plated bridal chokers, necklaces, and kundan sets." },
+      "German Silver": { gu: "ઓક્સિડાઇઝ્ડ ઝુમકા, એથનિક સેટ અને તહેવારની જ્વેલરી માટે લોકપ્રિય.", en: "Most popular for oxidized jhumkas, tribal sets, and festive ethnic collections." },
+      "Silver": { gu: "પારંપરિક પાયલ, વીંટી અને ફાઈન સિલ્વર ફિનિશિંગ જ્વેલરી માટે.", en: "Ideal for traditional ornate payals, rings, and fine silver-finish pieces." }
+    };
+
+    function renderMetalsPage() {
+      const { state, t, escHtml, formatMoney } = window.RKE;
+      const wrap = document.getElementById("metals-table-wrap");
+      if (wrap) {
+        wrap.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#090C15] border-b border-[#D4AF37]/25 text-xs uppercase tracking-wider text-[#F3E5AB]">
+                  <th class="py-4 px-5">${t("ધાતુ", "Metal")}</th>
+                  <th class="py-4 px-5">${t("1 ગ્રામ બેઝ રેટ", "Base Rate / Gram")}</th>
+                  <th class="py-4 px-5">${t("10 ગ્રામ અંદાજ", "10g Est.")}</th>
+                  <th class="py-4 px-5">${t("ઉપયોગ અને ખાસિયત", "Best Use Case")}</th>
+                  <th class="py-4 px-5 text-right">${t("એક્શન", "Action")}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-sm">
+                ${state.metals.map((m) => {
+                  const note = METAL_NOTES[m.key] || { gu: "સુરત મેટલક્રાફ્ટ માટે વિશેષ ધાતુ.", en: "Specialized Surat metalcraft grade." };
+                  return `
+                    <tr class="hover:bg-white/5 transition">
+                      <td class="py-4 px-5 font-bold text-white whitespace-nowrap">${escHtml(state.lang === "gu" ? (m.name_gu || m.key) : (m.name_en || m.key))}<div class="text-[11px] font-normal text-slate-400">${escHtml(m.key)}</div></td>
+                      <td class="py-4 px-5 font-extrabold text-[#F3E5AB] whitespace-nowrap">${formatMoney(m.ratePerGram)} / g</td>
+                      <td class="py-4 px-5 text-slate-300 whitespace-nowrap">${formatMoney(Number(m.ratePerGram) * 10)}</td>
+                      <td class="py-4 px-5 text-slate-300 max-w-md">${escHtml(state.lang === "gu" ? note.gu : note.en)}</td>
+                      <td class="py-4 px-5 text-right whitespace-nowrap">
+                        <a href="/estimator?metal=${encodeURIComponent(m.key)}" class="inline-flex px-3.5 py-1.5 rounded-full badge-gold text-xs font-bold hover:bg-[#D4AF37]/25">${t("ગણતરી કરો", "Estimate")}</a>
+                      </td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      const fList = document.getElementById("finishes-list");
+      if (fList) {
+        fList.innerHTML = state.finishes.map((f) => `
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+            <div class="font-semibold text-white text-sm">${escHtml(f.name)}</div>
+            <span class="px-3 py-1 rounded-full badge-gold text-xs font-extrabold">${Number(f.multiplier).toFixed(2)}x</span>
+          </div>`).join("");
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderMetalsPage);
+    window.addEventListener("rke:data-ready", renderMetalsPage);
+    window.addEventListener("rke:lang-change", renderMetalsPage);
+    window.addEventListener("rke:currency-change", renderMetalsPage);
+  </script>
+</body>
+</html>

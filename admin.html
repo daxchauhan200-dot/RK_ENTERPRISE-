@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Admin Panel — R K Enterprise</title>
+  <meta name="theme-color" content="#D4AF37" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="pt-16 md:pt-[104px]">
+  <div id="rke-header"></div>
+
+  <main class="max-w-7xl mx-auto px-5 py-12 min-h-[78vh]">
+    <!-- LOGIN VIEW -->
+    <section id="admin-login-view" class="max-w-md mx-auto py-12">
+      <div class="luxury-card rounded-3xl p-8 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl badge-gold flex items-center justify-center mb-4">
+          <i data-lucide="shield-check" class="w-7 h-7"></i>
+        </div>
+        <h1 class="font-display text-2xl font-bold text-white" data-gu="માલિક એડમિન પેનલ" data-en="Owner Admin Panel">માલિક એડમિન પેનલ</h1>
+        <p class="text-xs text-slate-400 mt-2" data-gu="પ્રોડક્ટ્સ, ધાતુના રેટ્સ અને કસ્ટમર ઇન્ક્વાયરી મેનેજ કરવા માટે લોગિન કરો." data-en="Sign in to manage products, live metal rates, and customer inquiries.">પ્રોડક્ટ્સ, ધાતુના રેટ્સ અને કસ્ટમર ઇન્ક્વાયરી મેનેજ કરવા માટે લોગિન કરો.</p>
+
+        <form id="login-form" class="mt-6 space-y-4 text-left">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5" data-gu="એડમિન પાસવર્ડ" data-en="Admin Password">એડમિન પાસવર્ડ</label>
+            <input id="adm-pwd" type="password" required class="rk-input text-center tracking-widest" placeholder="••••" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl gold-gradient-bg text-[#090C15] font-extrabold text-sm hover:opacity-95 transition" data-gu="લોગિન કરો" data-en="Unlock Admin Panel">લોગિન કરો</button>
+        </form>
+        <p class="text-[11px] text-slate-500 mt-4" data-gu="ડિફોલ્ટ પાસવર્ડ: 2027 (સેટિંગ્સમાં બદલી શકાય)" data-en="Default password: 2027 (changeable inside Settings)">ડિફોલ્ટ પાસવર્ડ: 2027 (સેટિંગ્સમાં બદલી શકાય)</p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="admin-dash-view" class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37]">R K Enterprise CMS</div>
+          <h1 class="font-display text-3xl font-bold text-white mt-1" data-gu="એડમિન ડેશબોર્ડ" data-en="Admin Dashboard">એડમિન ડેશબોર્ડ</h1>
+        </div>
+        <button id="adm-logout" class="px-5 py-2 rounded-full border border-red-500/40 bg-red-500/10 text-red-300 text-xs font-bold hover:bg-red-500/20" data-gu="લોગઆઉટ" data-en="Logout">લોગઆઉટ</button>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="luxury-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400" data-gu="કુલ પ્રોડક્ટ્સ" data-en="Total Products">કુલ પ્રોડક્ટ્સ</div>
+          <div id="kpi-products" class="text-3xl font-extrabold gold-gradient-text mt-1">0</div>
+        </div>
+        <div class="luxury-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400" data-gu="વિશેષ ધાતુઓ" data-en="Specialized Metals">વિશેષ ધાતુઓ</div>
+          <div id="kpi-metals" class="text-3xl font-extrabold gold-gradient-text mt-1">0</div>
+        </div>
+        <div class="luxury-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400" data-gu="ફિનિશિંગ પ્રકાર" data-en="Finish Tiers">ફિનિશિંગ પ્રકાર</div>
+          <div id="kpi-finishes" class="text-3xl font-extrabold gold-gradient-text mt-1">0</div>
+        </div>
+        <div class="luxury-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400" data-gu="કસ્ટમર ઇન્ક્વાયરી" data-en="Customer Inquiries">કસ્ટમર ઇન્ક્વાયરી</div>
+          <div id="kpi-inquiries" class="text-3xl font-extrabold gold-gradient-text mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+        <button data-tab="products" class="adm-tab px-4 py-2 rounded-xl text-xs font-bold gold-gradient-bg text-[#090C15]">Products</button>
+        <button data-tab="rates" class="adm-tab px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300">Metals & Rates</button>
+        <button data-tab="inquiries" class="adm-tab px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300">Inquiries</button>
+        <button data-tab="security" class="adm-tab px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300">Password & Security</button>
+      </div>
+
+      <!-- TAB: PRODUCTS -->
+      <div id="tab-products" class="adm-pane grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 luxury-card rounded-2xl p-6 h-fit">
+          <h2 class="font-bold text-lg text-white mb-4" id="prod-form-title" data-gu="નવી પ્રોડક્ટ ઉમેરો" data-en="Add New Product">નવી પ્રોડક્ટ ઉમેરો</h2>
+          <form id="prod-form" class="space-y-3">
+            <input type="hidden" id="pf-id" />
+            <input id="pf-name" required class="rk-input" placeholder="Product Name *" />
+            <div class="grid grid-cols-2 gap-3">
+              <input id="pf-sku" required class="rk-input" placeholder="SKU (RK-BRS-107)" />
+              <input id="pf-price" required type="number" class="rk-input" placeholder="Price INR *" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <select id="pf-metal" class="rk-input"></select>
+              <input id="pf-spec" class="rk-input" placeholder="Spec (e.g. Gold Plated)" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <input id="pf-badge-gu" class="rk-input" placeholder="Badge GU" />
+              <input id="pf-badge-en" class="rk-input" placeholder="Badge EN" />
+            </div>
+            <textarea id="pf-desc-gu" rows="2" class="rk-input" placeholder="Description (Gujarati)"></textarea>
+            <textarea id="pf-desc-en" rows="2" class="rk-input" placeholder="Description (English)"></textarea>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Image URL or Upload File</label>
+              <input id="pf-image" class="rk-input mb-2" placeholder="/assets/images/product-brass-choker.jpg" />
+              <input id="pf-file" type="file" accept="image/*" class="text-xs text-slate-400 w-full" />
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl gold-gradient-bg text-[#090C15] font-extrabold text-sm">Save Product</button>
+              <button type="button" onclick="resetProdForm()" class="px-4 py-2.5 rounded-xl border border-white/20 text-slate-300 text-xs font-bold">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div class="lg:col-span-7 luxury-card rounded-2xl p-6">
+          <h2 class="font-bold text-lg text-white mb-4">Catalog Items</h2>
+          <div id="adm-products-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB: METALS & RATES -->
+      <div id="tab-rates" class="adm-pane hidden grid md:grid-cols-2 gap-6">
+        <div class="luxury-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-lg text-white">5 Metals (1g Rate INR)</h2>
+            <button onclick="resetRates()" class="text-xs text-slate-400 hover:text-[#F3E5AB]">Reset Default</button>
+          </div>
+          <div id="adm-metals-list" class="space-y-3"></div>
+          <button onclick="saveMetals()" class="w-full mt-5 py-3 rounded-xl gold-gradient-bg text-[#090C15] font-extrabold text-sm">Save Metal Rates</button>
+        </div>
+        <div class="luxury-card rounded-2xl p-6">
+          <h2 class="font-bold text-lg text-white mb-4">Finish Multipliers</h2>
+          <div id="adm-finishes-list" class="space-y-3"></div>
+          <button onclick="saveFinishes()" class="w-full mt-5 py-3 rounded-xl gold-gradient-bg text-[#090C15] font-extrabold text-sm">Save Finish Multipliers</button>
+        </div>
+      </div>
+
+      <!-- TAB: INQUIRIES -->
+      <div id="tab-inquiries" class="adm-pane hidden luxury-card rounded-2xl p-6">
+        <h2 class="font-bold text-lg text-white mb-4">Customer Inquiries & WhatsApp Orders</h2>
+        <div id="adm-inquiries-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB: SECURITY -->
+      <div id="tab-security" class="adm-pane hidden max-w-md luxury-card rounded-2xl p-6">
+        <h2 class="font-bold text-lg text-white mb-4">Change Admin Password</h2>
+        <form id="pwd-form" class="space-y-3">
+          <input id="pw-curr" type="password" required class="rk-input" placeholder="Current Password" />
+          <input id="pw-new" type="password" required minlength="4" class="rk-input" placeholder="New Password (min 4 chars)" />
+          <button type="submit" class="w-full py-3 rounded-xl gold-gradient-bg text-[#090C15] font-extrabold text-sm">Update Password</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="rke-footer"></div>
+
+  <script src="/assets/js/shared.js"></script>
+  <script>
+    let token = sessionStorage.getItem("rke_admin_token_v2") || "";
+    let adminData = { products: [], metals: [], finishes: [], inquiries: [] };
+
+    function authHeaders() {
+      return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
+    }
+
+    async function loadAdminDashboard() {
+      const { showToast } = window.RKE;
+      if (!token) {
+        document.getElementById("admin-login-view").classList.remove("hidden");
+        document.getElementById("admin-dash-view").classList.add("hidden");
+        return;
+      }
+      try {
+        const [dRes, iRes] = await Promise.all([
+          fetch("/api/data", { cache: "no-store" }),
+          fetch("/api/inquiries", { headers: authHeaders() })
+        ]);
+        if (iRes.status === 401) {
+          token = "";
+          sessionStorage.removeItem("rke_admin_token_v2");
+          return loadAdminDashboard();
+        }
+        const d = await dRes.json();
+        const inq = await iRes.json();
+        adminData = {
+          products: d.products || [],
+          metals: d.metals || [],
+          finishes: d.finishes || [],
+          inquiries: inq.inquiries || []
+        };
+        document.getElementById("admin-login-view").classList.add("hidden");
+        document.getElementById("admin-dash-view").classList.remove("hidden");
+        renderAdmin();
+      } catch (err) {
+        showToast("Server offline — run npm start to use Admin CMS.", "error");
+      }
+    }
+
+    function renderAdmin() {
+      const { escHtml, formatMoney } = window.RKE;
+      document.getElementById("kpi-products").textContent = adminData.products.length;
+      document.getElementById("kpi-metals").textContent = adminData.metals.length;
+      document.getElementById("kpi-finishes").textContent = adminData.finishes.length;
+      document.getElementById("kpi-inquiries").textContent = adminData.inquiries.length;
+
+      const mSel = document.getElementById("pf-metal");
+      if (mSel) {
+        mSel.innerHTML = adminData.metals.map((m) => `<option value="${escHtml(m.key)}">${escHtml(m.key)}</option>`).join("");
+      }
+
+      const pList = document.getElementById("adm-products-list");
+      pList.innerHTML = adminData.products.map((p) => `
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
+          <img src="${escHtml(p.image)}" class="w-14 h-14 rounded-lg object-cover border border-[#D4AF37]/25 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-white text-sm truncate">${escHtml(p.name)}</div>
+            <div class="text-xs text-slate-400">${escHtml(p.sku)} • ${escHtml(p.metal)} • <span class="text-[#F3E5AB] font-bold">${formatMoney(p.priceINR)}</span></div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="editProd('${escHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-xs text-white hover:bg-[#D4AF37]/30">Edit</button>
+            <button onclick="delProd('${escHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-xs text-red-300 hover:bg-red-500/30">Del</button>
+          </div>
+        </div>`).join("") || `<p class="text-sm text-slate-400">No products yet.</p>`;
+
+      document.getElementById("adm-metals-list").innerHTML = adminData.metals.map((m, idx) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+          <div>
+            <div class="font-bold text-white text-sm">${escHtml(m.name_gu || m.key)}</div>
+            <div class="text-xs text-slate-400">${escHtml(m.key)}</div>
+          </div>
+          <input data-metal-idx="${idx}" type="number" step="0.5" min="1" value="${m.ratePerGram}" class="rk-input w-28 text-right font-bold text-[#F3E5AB]" />
+        </div>`).join("");
+
+      document.getElementById("adm-finishes-list").innerHTML = adminData.finishes.map((f, idx) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+          <div class="font-semibold text-white text-sm">${escHtml(f.name)}</div>
+          <input data-finish-idx="${idx}" type="number" step="0.05" min="1" value="${f.multiplier}" class="rk-input w-24 text-right font-bold text-[#F3E5AB]" />
+        </div>`).join("");
+
+      document.getElementById("adm-inquiries-list").innerHTML = adminData.inquiries.map((q) => `
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded-full badge-gold text-[10px] font-bold uppercase">${escHtml(q.type)}</span>
+              <span class="font-bold text-white text-sm ml-2">${escHtml(q.name || "Visitor")}</span>
+              <span class="text-xs text-slate-400 ml-2">${escHtml(q.phone || "")}</span>
+            </div>
+            <button onclick="delInquiry('${escHtml(q.id)}')" class="text-xs text-red-400 hover:underline">Delete</button>
+          </div>
+          <pre class="mt-2 text-xs text-slate-300 whitespace-pre-wrap font-sans leading-relaxed">${escHtml(q.message || "")}</pre>
+          <div class="text-[11px] text-slate-500 mt-2">${new Date(q.createdAt).toLocaleString()}</div>
+        </div>`).join("") || `<p class="text-sm text-slate-400">No inquiries logged yet.</p>`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetProdForm() {
+      document.getElementById("prod-form").reset();
+      document.getElementById("pf-id").value = "";
+      document.getElementById("prod-form-title").textContent = "Add New Product";
+    }
+
+    function editProd(id) {
+      const p = adminData.products.find((x) => String(x.id) === String(id));
+      if (!p) return;
+      document.getElementById("pf-id").value = p.id;
+      document.getElementById("pf-name").value = p.name || "";
+      document.getElementById("pf-sku").value = p.sku || "";
+      document.getElementById("pf-price").value = p.priceINR || 0;
+      document.getElementById("pf-metal").value = p.metal || "";
+      document.getElementById("pf-spec").value = p.spec || "";
+      document.getElementById("pf-badge-gu").value = p.badge_gu || "";
+      document.getElementById("pf-badge-en").value = p.badge_en || "";
+      document.getElementById("pf-desc-gu").value = p.desc_gu || "";
+      document.getElementById("pf-desc-en").value = p.desc_en || "";
+      document.getElementById("pf-image").value = p.image || "";
+      document.getElementById("prod-form-title").textContent = `Edit: ${p.sku}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function delProd(id) {
+      if (!confirm("Delete this product?")) return;
+      await fetch(`/api/products/${encodeURIComponent(id)}`, { method: "DELETE", headers: authHeaders() });
+      window.RKE.showToast("Product deleted.", "success");
+      loadAdminDashboard();
+      window.RKE.refreshData();
+    }
+
+    async function delInquiry(id) {
+      await fetch(`/api/inquiries/${encodeURIComponent(id)}`, { method: "DELETE", headers: authHeaders() });
+      loadAdminDashboard();
+    }
+
+    async function saveMetals() {
+      const updated = adminData.metals.map((m, i) => ({
+        ...m,
+        ratePerGram: Number(document.querySelector(`[data-metal-idx="${i}"]`)?.value || m.ratePerGram)
+      }));
+      await fetch("/api/metals", { method: "PUT", headers: authHeaders(), body: JSON.stringify({ metals: updated }) });
+      window.RKE.showToast("Metal rates updated!", "success");
+      loadAdminDashboard();
+      window.RKE.refreshData();
+    }
+
+    async function saveFinishes() {
+      const updated = adminData.finishes.map((f, i) => ({
+        ...f,
+        multiplier: Number(document.querySelector(`[data-finish-idx="${i}"]`)?.value || f.multiplier)
+      }));
+      await fetch("/api/finishes", { method: "PUT", headers: authHeaders(), body: JSON.stringify({ finishes: updated }) });
+      window.RKE.showToast("Finish multipliers updated!", "success");
+      loadAdminDashboard();
+      window.RKE.refreshData();
+    }
+
+    async function resetRates() {
+      if (!confirm("Reset all metals & finishes to factory default?")) return;
+      await fetch("/api/rates/reset", { method: "POST", headers: authHeaders() });
+      window.RKE.showToast("Rates reset to default.", "success");
+      loadAdminDashboard();
+      window.RKE.refreshData();
+    }
+
+    document.getElementById("login-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById("adm-pwd").value.trim();
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pwd })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.token) {
+        return window.RKE.showToast("Invalid password!", "error");
+      }
+      token = data.token;
+      sessionStorage.setItem("rke_admin_token_v2", token);
+      loadAdminDashboard();
+    });
+
+    document.getElementById("adm-logout")?.addEventListener("click", () => {
+      token = "";
+      sessionStorage.removeItem("rke_admin_token_v2");
+      loadAdminDashboard();
+    });
+
+    document.getElementById("prod-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const idVal = document.getElementById("pf-id").value.trim();
+      let imageVal = document.getElementById("pf-image").value.trim() || "/assets/images/product-brass-choker.jpg";
+      const file = document.getElementById("pf-file").files[0];
+      if (file) {
+        imageVal = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(file);
+        });
+      }
+      const product = {
+        id: idVal || "rk-" + Date.now(),
+        name: document.getElementById("pf-name").value.trim(),
+        sku: document.getElementById("pf-sku").value.trim(),
+        priceINR: Number(document.getElementById("pf-price").value),
+        metal: document.getElementById("pf-metal").value,
+        spec: document.getElementById("pf-spec").value.trim(),
+        badge_gu: document.getElementById("pf-badge-gu").value.trim(),
+        badge_en: document.getElementById("pf-badge-en").value.trim(),
+        desc_gu: document.getElementById("pf-desc-gu").value.trim(),
+        desc_en: document.getElementById("pf-desc-en").value.trim(),
+        image: imageVal
+      };
+      const url = idVal ? `/api/products/${encodeURIComponent(idVal)}` : "/api/products";
+      const method = idVal ? "PUT" : "POST";
+      await fetch(url, { method, headers: authHeaders(), body: JSON.stringify({ product }) });
+      window.RKE.showToast(idVal ? "Product updated!" : "Product created!", "success");
+      resetProdForm();
+      loadAdminDashboard();
+      window.RKE.refreshData();
+    });
+
+    document.getElementById("pwd-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const currentPassword = document.getElementById("pw-curr").value.trim();
+      const newPassword = document.getElementById("pw-new").value.trim();
+      const res = await fetch("/api/admin/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword })
+      });
+      const data = await res.json();
+      if (!res.ok) return window.RKE.showToast("Failed: check current password.", "error");
+      token = data.token;
+      sessionStorage.setItem("rke_admin_token_v2", token);
+      e.target.reset();
+      window.RKE.showToast("Admin password updated!", "success");
+    });
+
+    document.querySelectorAll(".adm-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".adm-tab").forEach((b) => {
+          b.className = "adm-tab px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300";
+        });
+        btn.className = "adm-tab px-4 py-2 rounded-xl text-xs font-bold gold-gradient-bg text-[#090C15]";
+        document.querySelectorAll(".adm-pane").forEach((p) => p.classList.add("hidden"));
+        document.getElementById(`tab-${target}`)?.classList.remove("hidden");
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", loadAdminDashboard);
+  </script>
+</body>
+</html>
